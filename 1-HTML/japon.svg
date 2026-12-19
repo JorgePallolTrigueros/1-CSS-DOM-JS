@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <defs>
+    <linearGradient id="tarde" x2="0" y2="1">
+      <stop stop-color="#f29377"/><stop offset="1" stop-color="#ffe4aa"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#tarde)" d="M0 0H240V94H0Z"/>
+  <circle fill="#fff3c4" cx="73" cy="48" r="27"/>
+  <path fill="#9d687d" d="M0 65L56 80L109 64L161 81L240 50V93H0Z"/>
+  <path fill="#565677" d="M23 90Q110 69 137 30L153 31Q177 63 240 83V100H0Z"/>
+  <path fill="#ffead2" d="M112 54L137 30L153 31L177 55L158 46L160 55L145 44L141 57L136 47Z"/>
+  <path fill="#3c7282" d="M0 89H240V144H0Z"/>
+  <path fill="#ffbf8f" d="M41 92L110 94L72 96ZM61 98L94 99L49 102ZM50 109L87 105L112 107ZM58 117L84 111L88 114Z"/>
+  <path fill="#283a55" d="M0 62L32 78L79 90L0 93ZM143 93L240 62V88ZM0 100L23 101L73 124L126 130L167 144H0ZM240 100L218 108L190 136L158 144H240Z"/>
+  <path fill="#a6352b" d="M18 45H62V50H18ZM23 48H28V108H23ZM52 48H57V108H52ZM17 55H63V58H17Z"/>
+  <path fill="#302b43" d="M11 40Q38 45 69 40L63 47H17Z"/>
+  <path fill="#182d44" d="M220 33L209 56H215L201 76H210L194 94H218V129H222V94H240L228 77H237L226 56H231Z"/>
+</svg>

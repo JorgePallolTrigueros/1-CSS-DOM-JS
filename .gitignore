@@ -1,0 +1,16 @@
+# Copias originales con resultados de ejecución y archivos de trabajo
+/.estudio-local/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+
+# Archivos locales de ejercicios de datos y automatización
+*.pkl
+*.pickle
+chromedriver
+chromedriver.exe
+/6 - Ciencia de Datos/*.csv
+/7-Machine/*.csv

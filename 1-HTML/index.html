@@ -1,123 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-  </head>
-  <body>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Debrable · Cine y viajes</title>
+  <script defer src="formulario.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Debrable</h1>
+    <nav aria-label="Contenido">
+      <ul>
+        <li><a href="#peliculas">Mis diez películas favoritas</a></li>
+        <li><a href="#japon">Mi viaje a Japón</a></li>
+        <li><a href="#mensaje">Mándame un mensaje</a></li>
+      </ul>
+    </nav>
+  </header>
 
+  <main>
+    <aside aria-labelledby="autora">
+      <img src="debra.svg" alt="Retrato ilustrado de Debra" width="100" height="110">
+      <h2 id="autora">Debra Smith</h2>
+      <p>Escribo sobre las películas que vuelvo a ver y los lugares a los que volvería.</p>
+      <address><a href="mailto:debra.smith@example.com">debra.smith@example.com</a></address>
+    </aside>
 
-
-
-    <header>
-      <h1><b>Deable</b></h1>
-      <nav>
-          <ul>
-              <li><a href="#">Mi Top 10 peliculas</a></li>
-              <li><a href="#">Mi viaje a Japon</a></li>
-              <li><a href="#">Mandame un Mensaje</a></li>
-          </ul>
-        
-        
-        
-      </nav>
-    </header>
-
-
-
-
-    <main>
-
-        <aside>
-            <img src="https://picsum.photos/200/300" width="100" />
-            <h1><b>DEBRA SMITH</b></h1> 
-            Donec ornare, neque sed<br/>
-            <a href="">Donec@ornare.es</a>
-          </aside>
-
-
-      <section>
-        <article>
-          <h3>Mi top de 10 peliculas </h3>
-          <ol>
-            <li>El Padrino </li>
-            <li>La lista de Shilder </li>
-            <li>El Padrino Parte II </li>
-            <li>Cadena Perpetua </li>
-            <li>Pulp Fiction </li>
-            <li>El Rey Leon </li>
-            <li>Fores Gum </li>
-            <li>La vida es Bella</li>
-            <li>Gladiator</li>
-            <li>Coco</li>
+    <section aria-label="Entradas">
+      <article id="peliculas">
+        <h2>Mis diez películas favoritas</h2>
+        <ol>
+          <li>El padrino</li>
+          <li>La lista de Schindler</li>
+          <li>El padrino. Parte II</li>
+          <li>Cadena perpetua</li>
+          <li>Pulp Fiction</li>
+          <li>El rey león</li>
+          <li>Forrest Gump</li>
+          <li>La vida es bella</li>
+          <li>Gladiator</li>
+          <li>Coco</li>
         </ol>
-        </article>
-        
-        <article>
-          <h1><b>Mi Viaje a Japon</b></h1>
-          <img src="https://picsum.photos/200/300" width="100" align="left"/>
-          <br/>&nbsp; <br/>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras cursus
-          metus ac urna pulvinar, in maximus lacus mollis. Orci varius natoque
-          penatibus et magnis dis parturient montes, nascetur ridiculus mus. In
-          eget nisi vel sapien posuere cursus pellentesque eget dolor. Sed eu
-          felis vitae metus tempor iaculis. Morbi eget libero eu urna viverra
-          vulputate. Nulla sed quam blandit, tincidunt dolor nec, porta ante.
-          Nullam dictum varius laoreet. Fusce hendrerit condimentum
-          sollicitudin. Curabitur vulputate mi eu enim euismod efficitur . Ut
-          nisi augue, commodo vitae accumsan iaculis, semper non justo. Nullam
-          quis tortor et felis lobortis pellentesque non nec dolor. Phasellus
-          aliquet congue fringilla. Duis venenatis turpis sit amet congue
-          finibus. Phasellus sed aliquet lectus, nec consectetur est. Donec
-          ornare, neque sed interdum tristique, nibh lorem ornare ante, vitae
-          bibendum turpis tortor in lorem. Integer maximus leo sapien, ut
-          egestas tellus lobortis non. Phasellus non tempor leo, ac vulputate
-          dui. Curabitur ligula tortor, iaculis ut tincidunt et, viverra at est.
-          In non convallis dui. Sed molestie lacus ante, eu convallis nisl
-          eleifend lacinia. Nulla at neque et mauris ultricies bibendum. Integer
-          aliquam hendrerit mauris dignissim pharetra. Mauris dignissim, est ut
-          convallis mattis, dolor ligula vulputate lacus, id hendrerit ipsum leo
-          sed purus. Integer ac tempor turpis. Maecenas imperdiet neque
-          vehicula, maximus leo ac, convallis diam. Cras magna massa, ornare
-          viverra odio eu, malesuada ullamcorper sapien.
-        </article>
-      </section>
+      </article>
+      <article id="japon">
+        <h2>Mi viaje a Japón</h2>
+        <img src="japon.svg" alt="El monte Fuji visto desde la orilla de un lago al atardecer" width="240" height="144">
+        <p>Pasé la mañana en un tren junto a la ventanilla. Cada vez que asomaba el monte Fuji entre las nubes, alguien señalaba el cristal.</p>
+        <p>Al llegar al lago, guardé la cámara. Quería recordar el ruido de los remos y el último reflejo de la tarde en el agua.</p>
+      </article>
+    </section>
 
+    <section id="mensaje">
+      <h2>Mándame un mensaje</h2>
+      <p>Práctica de formulario. Usa datos ficticios. El mensaje se valida en esta página y no se envía.</p>
+      <form method="post">
+        <label for="nombre">Nombre (obligatorio)</label>
+        <input id="nombre" name="nombre" required maxlength="80" pattern=".*\S.*">
+        <label for="email">Correo (obligatorio)</label>
+        <input id="email" name="email" type="email" required maxlength="254">
+        <label for="fecha">Fecha de nacimiento (obligatoria)</label>
+        <input id="fecha" name="fecha" type="date" required>
+        <label for="comentario">Comentarios</label>
+        <textarea id="comentario" name="comentario" maxlength="1000"></textarea>
+        <input id="suscripcion" name="suscripcion" type="checkbox">
+        <label for="suscripcion">Suscribirse al boletín de ejemplo</label>
+        <button type="submit">Comprobar mensaje</button>
+        <output id="estado" aria-live="polite"></output>
+      </form>
+    </section>
+  </main>
 
-
-
-
-      <div style="height: 50px;">&nbsp;</div>
-
-
-
-      <section>
-        <h1><b>Mandame un Mensaje</b></h1>
-        <form>
-            <label for="nombre">Nombre</label>
-            <input type="text" id="nombre" required/>
-            <label for="email">Email</label>
-            <input type="text" id="email" required/>
-            <label for="fecha">Fewcha de Nacimiento</label>
-            <input type="date" id="fecha" required/><br/>
-            <label for="comentario">Comentario</label>
-            <textarea id="comentario"></textarea>
-            <input id="suscripcion" type="checkbox"/>
-            <label for="suscripcion">Suscribirse</label> 
-                <button type="submit" form="form" value="Submit">Submit</button>
-        </form>
-      </section>
-    </main>
-
-
-
-
-    <footer>
-           <a href="#">Terminos </a>
-            <a href="#">Condiciones Politica  </a>
-           <a href="#"> Privacidad </a>
-    </footer>
-  </body>
+  <footer>
+    <a href="#terminos">Términos y condiciones</a>
+    <a href="#privacidad">Política de privacidad</a>
+    <details id="terminos">
+      <summary>Términos y condiciones</summary>
+      Blog ficticio creado como ejercicio de HTML. La suscripción es una simulación.
+    </details>
+    <details id="privacidad">
+      <summary>Política de privacidad</summary>
+      El ejercicio no almacena los datos del formulario ni los envía a terceros.
+    </details>
+  </footer>
+</body>
 </html>
