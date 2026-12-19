@@ -1,28 +1,39 @@
+"use strict";
 
+function adivinaAleatorio() {
+  const secreto = Juego.generarNumero();
+  let usados = 0;
+  let pista = "";
 
-
-
-function adivinaAleatorio(){
-  var numeroAleatorio = Math.floor((Math.random()*(101-1))+1);
-  alert ("Agamos una prueba el numero aleatorio es el" + numeroAleatorio)
-  let contador = 1;
-  let respuesta = prompt("Ingresa un número (del 1 al 100):");
-  while(Number(respuesta)!==numeroAleatorio && contador<5){
-    if(respuesta<numeroAleatorio){
-      respuesta = prompt('El número es mayor que el introducido. Inténtelo de nuevo');
-    }else{
-      respuesta = prompt('El número es menor que el introducido. Inténtelo de nuevo');
+  while (usados < Juego.intentos) {
+    const entrada = prompt(pista + "Intento " + (usados + 1) + " de " + Juego.intentos +
+      ". Escribe un entero entre 0 y 100.");
+    if (entrada === null) return "Partida cancelada.";
+    const numero = Juego.validarEntrada(entrada);
+    if (numero === null) {
+      alert("Introduce un entero del 0 al 100. Conservas este intento.");
+      continue;
     }
-    contador++;
-    posibilidad = 5 - contador;
-    alert('Te quedan Intentos = ' + posibilidad);
+
+    usados++;
+    const resultado = Juego.comparar(numero, secreto);
+    if (resultado === "acierto") {
+      const mensaje = "¡Has ganado! El número era " + secreto + ". Intentos utilizados: " + usados + ".";
+      alert(mensaje);
+      return mensaje;
+    }
+
+    pista = "El número es " + resultado + " que " + numero + ". ";
+    if (usados < Juego.intentos) alert(pista.trim());
   }
-  if(contador==5){
-    alert('Has superado el número máximo de intentos. Se acabó');
-  }else{
-    alert('Enhorabuena. Ha acertado');
-  }
-  
+
+  const mensaje = "Has perdido. El número era " + secreto + ".";
+  alert(pista + mensaje);
+  return mensaje;
 }
 
-console.log(adivinaAleatorio());
+const jugar = document.getElementById("jugar");
+jugar.addEventListener("click", () => {
+  document.getElementById("resultado").textContent = adivinaAleatorio();
+  jugar.textContent = "Volver a jugar";
+});

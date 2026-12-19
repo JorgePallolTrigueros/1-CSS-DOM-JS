@@ -1,59 +1,34 @@
 "use strict";
 
-// puntuaciones
-const puntuaciones = [
-  {
-    equipo: "Toros Negros",
-    puntos: [1, 3, 4, 2, 10, 8],
-  },
-  {
-    equipo: "Amanecer Dorado",
-    puntos: [8, 5, 2, 4, 7, 5, 3],
-  },
-  {
-    equipo: "Águilas Plateadas",
-    puntos: [5, 8, 3, 2, 5, 3],
-  },
-  {
-    equipo: "Leones Carmesí",
-    puntos: [5, 4, 3, 1, 2, 3, 4],
-  },
-  {
-    equipo: "Rosas Azules",
-    puntos: [2, 1, 3, 1, 4, 3, 4],
-  },
-  {
-    equipo: "Mantis Verdes",
-    puntos: [1, 4, 5, 1, 3],
-  },
-  {
-    equipo: "Ciervos Celestes",
-    puntos: [3, 5, 1, 1],
-  },
-  {
-    equipo: "Pavos Reales Coral",
-    puntos: [2, 3, 2, 1, 4, 3],
-  },
-  {
-    equipo: "Orcas Moradas",
-    puntos: [2, 3, 3, 4],
-  },
-];
+const totales = Marcador.sumarPuntos(Marcador.puntuaciones);
+const filas = totales.map((equipo, i) => ({
+  ...equipo,
+  jornadas: Marcador.puntuaciones[i].puntos.join(" · ")
+}));
+const boton = document.getElementById("orden");
+const tabla = document.getElementById("equipos");
 
-// Creamos una función de tipo ARROW que recibe como parámetro de entrada el array original
-const sumarPuntos = arrayConPuntos => {
-    // Definimos una variable para calcular el nuevo array
-    const arrayPuntosTotales = arrayConPuntos.map(eq => {
-      // Para cada elemento del array, contruimos un objeto con el equipo y los puntos totales
-      return {
-        equipo: eq.equipo, // El equipo lo tenemos directamente en el atributo equipo
-        puntosTotales: eq.puntos.reduce((a, b) => a + b), // Los puntos totales los sumamos con el metodo reduce de arrays
-      }
-    })
-    // La funcion devuelve el nuevo array con los puntos sumados
-    return arrayPuntosTotales;
-};
+function mostrar(ordenados) {
+  const equipos = ordenados
+    ? [...filas].sort((a, b) => b.puntosTotales - a.puntosTotales)
+    : filas;
+  tabla.replaceChildren();
+  for (const equipo of equipos) {
+    const fila = document.createElement("tr");
+    const nombre = document.createElement("th");
+    nombre.scope = "row";
+    nombre.textContent = equipo.equipo;
+    const jornadas = document.createElement("td");
+    jornadas.textContent = equipo.jornadas;
+    const total = document.createElement("td");
+    total.textContent = equipo.puntosTotales;
+    fila.append(nombre, jornadas, total);
+    tabla.append(fila);
+  }
+  boton.setAttribute("aria-pressed", String(ordenados));
+  document.getElementById("total").setAttribute("aria-sort", ordenados ? "descending" : "none");
+  document.getElementById("resultado").textContent = ordenados ? "De mayor a menor puntuación" : "Orden original";
+}
 
-// Ahora solo queda llamar a nuestra funcion ARROW
-const salida = sumarPuntos(puntuaciones);
-console.log(salida);
+boton.addEventListener("click", () => mostrar(boton.getAttribute("aria-pressed") !== "true"));
+mostrar(false);

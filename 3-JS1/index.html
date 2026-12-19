@@ -1,13 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link src="">
-    <title>Document</title>
-  </head>
-  <body>
-    <script src="script.js"></script>
-  </body>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Adivina el número · Cinco intentos</title>
+  <link rel="stylesheet" href="../practicas.css">
+  <script defer src="juego.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main>
+    <p class="etiqueta">JavaScript · 01</p>
+    <h1>Adivina el número</h1>
+    <p>Busca un entero entre 0 y 100, incluidos los dos extremos. Tienes cinco intentos y una pista tras cada fallo.</p>
+    <div class="escala" aria-hidden="true"><span>0</span><strong>?</strong><span>100</span></div>
+    <button id="jugar" type="button">Jugar</button>
+    <p id="resultado" role="status">Pulsa Jugar para abrir el cuadro de respuesta. Puedes cancelar en cualquier momento.</p>
+    <noscript>Activa JavaScript para jugar.</noscript>
+  </main>
+</body>
 </html>

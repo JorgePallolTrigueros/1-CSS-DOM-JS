@@ -1,12 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-  </head>
-  <body>
-    <script src="script.js"></script>
-  </body>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Marcador de equipos · Puntos por jornada</title>
+  <link rel="stylesheet" href="../practicas.css">
+  <script defer src="puntos.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main>
+    <p class="etiqueta">JavaScript · 02</p>
+    <h1>Marcador de equipos</h1>
+    <p>Cada fila reúne los puntos de un equipo por jornada y su suma.</p>
+    <button type="button" id="orden" aria-pressed="false" aria-controls="equipos">Ordenar por puntos</button>
+    <noscript>Activa JavaScript para ver las puntuaciones.</noscript>
+    <table>
+      <caption id="resultado" aria-live="polite">Orden original</caption>
+      <thead>
+        <tr>
+          <th scope="col">Equipo</th>
+          <th scope="col">Jornadas</th>
+          <th scope="col" id="total" aria-sort="none">Total</th>
+        </tr>
+      </thead>
+      <tbody id="equipos"></tbody>
+    </table>
+  </main>
+</body>
 </html>
